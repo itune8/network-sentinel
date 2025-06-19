@@ -13,3 +13,14 @@ FEATURE_NAMES = [
     "dst_host_serror_rate", "dst_host_srv_serror_rate", "dst_host_rerror_rate",
     "dst_host_srv_rerror_rate", "label", "difficulty",
 ]
+
+ATTACK_MAP = {
+    "normal": "Normal",
+    "back": "DoS", "land": "DoS", "neptune": "DoS", "pod": "DoS",
+    "smurf": "DoS", "teardrop": "DoS",
+    "ipsweep": "Probe", "nmap": "Probe", "portsweep": "Probe", "satan": "Probe",
+    "ftp_write": "R2L", "guess_passwd": "R2L", "imap": "R2L",
+    "multihop": "R2L", "phf": "R2L", "spy": "R2L", "warezclient": "R2L",
+    "warezmaster": "R2L",
+    "buffer_overflow": "U2R", "loadmodule": "U2R", "perl": "U2R", "rootkit": "U2R",
+}
