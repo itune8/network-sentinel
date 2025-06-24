@@ -46,3 +46,29 @@ KEY_NUMERIC_FEATURES = [
     "dst_host_serror_rate", "dst_host_srv_serror_rate",
     "dst_host_rerror_rate", "dst_host_srv_rerror_rate",
 ]
+
+
+def generate_synthetic_dataset(n_samples=10000, random_state=42):
+    """Generate a synthetic network traffic dataset for training."""
+    rng = np.random.RandomState(random_state)
+    records = []
+
+    attack_profiles = {
+        "Normal": {
+            "weight": 0.5,
+            "duration": (0, 300),
+            "src_bytes": (0, 5000),
+            "dst_bytes": (0, 10000),
+            "serror_rate": (0.0, 0.1),
+            "rerror_rate": (0.0, 0.1),
+            "same_srv_rate": (0.8, 1.0),
+            "dst_host_serror_rate": (0.0, 0.1),
+        },
+    }
+
+    protocols = ["tcp", "udp", "icmp"]
+    services = ["http", "smtp", "ftp", "ssh", "dns", "telnet", "other"]
+    flags = ["SF", "S0", "REJ", "RSTR", "RSTO", "SH", "S1", "S2", "S3", "OTH"]
+
+    # TODO: Add attack profiles
+    return pd.DataFrame(records)
