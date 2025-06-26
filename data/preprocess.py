@@ -64,11 +64,21 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
             "same_srv_rate": (0.8, 1.0),
             "dst_host_serror_rate": (0.0, 0.1),
         },
+        "DoS": {
+            "weight": 0.25,
+            "duration": (0, 5),
+            "src_bytes": (0, 1000),
+            "dst_bytes": (0, 500),
+            "serror_rate": (0.7, 1.0),
+            "rerror_rate": (0.0, 0.3),
+            "same_srv_rate": (0.9, 1.0),
+            "dst_host_serror_rate": (0.7, 1.0),
+        },
     }
 
     protocols = ["tcp", "udp", "icmp"]
     services = ["http", "smtp", "ftp", "ssh", "dns", "telnet", "other"]
     flags = ["SF", "S0", "REJ", "RSTR", "RSTO", "SH", "S1", "S2", "S3", "OTH"]
 
-    # TODO: Add attack profiles
+    # TODO: Add remaining attack profiles and generation loop
     return pd.DataFrame(records)
