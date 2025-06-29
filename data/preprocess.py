@@ -74,11 +74,31 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
             "same_srv_rate": (0.9, 1.0),
             "dst_host_serror_rate": (0.7, 1.0),
         },
+        "Probe": {
+            "weight": 0.1,
+            "duration": (0, 10),
+            "src_bytes": (0, 500),
+            "dst_bytes": (0, 1000),
+            "serror_rate": (0.0, 0.5),
+            "rerror_rate": (0.3, 0.9),
+            "same_srv_rate": (0.0, 0.3),
+            "dst_host_serror_rate": (0.0, 0.5),
+        },
+        "R2L": {
+            "weight": 0.1,
+            "duration": (100, 2000),
+            "src_bytes": (500, 50000),
+            "dst_bytes": (0, 2000),
+            "serror_rate": (0.0, 0.2),
+            "rerror_rate": (0.0, 0.3),
+            "same_srv_rate": (0.5, 1.0),
+            "dst_host_serror_rate": (0.0, 0.2),
+        },
     }
 
     protocols = ["tcp", "udp", "icmp"]
     services = ["http", "smtp", "ftp", "ssh", "dns", "telnet", "other"]
     flags = ["SF", "S0", "REJ", "RSTR", "RSTO", "SH", "S1", "S2", "S3", "OTH"]
 
-    # TODO: Add remaining attack profiles and generation loop
+    # TODO: Add U2R profile and generation loop
     return pd.DataFrame(records)
