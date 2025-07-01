@@ -94,11 +94,21 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
             "same_srv_rate": (0.5, 1.0),
             "dst_host_serror_rate": (0.0, 0.2),
         },
+        "U2R": {
+            "weight": 0.05,
+            "duration": (10, 500),
+            "src_bytes": (100, 10000),
+            "dst_bytes": (0, 5000),
+            "serror_rate": (0.0, 0.15),
+            "rerror_rate": (0.0, 0.1),
+            "same_srv_rate": (0.6, 1.0),
+            "dst_host_serror_rate": (0.0, 0.15),
+        },
     }
 
     protocols = ["tcp", "udp", "icmp"]
     services = ["http", "smtp", "ftp", "ssh", "dns", "telnet", "other"]
     flags = ["SF", "S0", "REJ", "RSTR", "RSTO", "SH", "S1", "S2", "S3", "OTH"]
 
-    # TODO: Add U2R profile and generation loop
+    # TODO: implement generation loop
     return pd.DataFrame(records)
