@@ -110,5 +110,18 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
     services = ["http", "smtp", "ftp", "ssh", "dns", "telnet", "other"]
     flags = ["SF", "S0", "REJ", "RSTR", "RSTO", "SH", "S1", "S2", "S3", "OTH"]
 
-    # TODO: implement generation loop
-    return pd.DataFrame(records)
+    for label, profile in attack_profiles.items():
+        n = int(n_samples * profile["weight"])
+        for _ in range(n):
+            row = {}
+            row["duration"] = rng.randint(*profile["duration"])
+            row["protocol_type"] = rng.choice(protocols)
+            row["service"] = rng.choice(services)
+            row["flag"] = rng.choice(flags)
+            row["src_bytes"] = rng.randint(*profile["src_bytes"])
+            row["dst_bytes"] = rng.randint(*profile["dst_bytes"])
+            row["label"] = label
+            records.append(row)
+
+    df = pd.DataFrame(records)
+    return df.sample(frac=1, random_state=random_state).reset_index(drop=True)
