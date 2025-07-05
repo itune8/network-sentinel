@@ -117,9 +117,29 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
             row["duration"] = rng.randint(*profile["duration"])
             row["protocol_type"] = rng.choice(protocols)
             row["service"] = rng.choice(services)
-            row["flag"] = rng.choice(flags)
+            row["flag"] = rng.choice(flags) if label == "Normal" else rng.choice(
+                ["S0", "REJ", "RSTR"] if label == "DoS" else flags
+            )
             row["src_bytes"] = rng.randint(*profile["src_bytes"])
             row["dst_bytes"] = rng.randint(*profile["dst_bytes"])
+            row["land"] = 1 if label == "DoS" and rng.random() < 0.05 else 0
+            row["wrong_fragment"] = rng.randint(0, 3) if label != "Normal" else 0
+            row["urgent"] = 0
+            row["hot"] = rng.randint(0, 5) if label in ("R2L", "U2R") else 0
+            row["num_failed_logins"] = (
+                rng.randint(0, 5) if label in ("R2L", "U2R") else 0
+            )
+            row["logged_in"] = 1 if label in ("Normal", "U2R") else rng.choice([0, 1])
+            row["num_compromised"] = rng.randint(0, 10) if label == "U2R" else 0
+            row["root_shell"] = 1 if label == "U2R" and rng.random() < 0.3 else 0
+            row["su_attempted"] = 1 if label == "U2R" and rng.random() < 0.2 else 0
+            row["num_root"] = rng.randint(0, 5) if label == "U2R" else 0
+            row["num_file_creations"] = rng.randint(0, 3) if label == "U2R" else 0
+            row["num_shells"] = 1 if label == "U2R" and rng.random() < 0.1 else 0
+            row["num_access_files"] = rng.randint(0, 2) if label == "U2R" else 0
+            row["num_outbound_cmds"] = 0
+            row["is_host_login"] = 0
+            row["is_guest_login"] = 1 if label == "R2L" and rng.random() < 0.1 else 0
             row["label"] = label
             records.append(row)
 
