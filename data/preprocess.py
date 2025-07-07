@@ -55,53 +55,33 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
 
     attack_profiles = {
         "Normal": {
-            "weight": 0.5,
-            "duration": (0, 300),
-            "src_bytes": (0, 5000),
-            "dst_bytes": (0, 10000),
-            "serror_rate": (0.0, 0.1),
-            "rerror_rate": (0.0, 0.1),
-            "same_srv_rate": (0.8, 1.0),
+            "weight": 0.5, "duration": (0, 300), "src_bytes": (0, 5000),
+            "dst_bytes": (0, 10000), "serror_rate": (0.0, 0.1),
+            "rerror_rate": (0.0, 0.1), "same_srv_rate": (0.8, 1.0),
             "dst_host_serror_rate": (0.0, 0.1),
         },
         "DoS": {
-            "weight": 0.25,
-            "duration": (0, 5),
-            "src_bytes": (0, 1000),
-            "dst_bytes": (0, 500),
-            "serror_rate": (0.7, 1.0),
-            "rerror_rate": (0.0, 0.3),
-            "same_srv_rate": (0.9, 1.0),
+            "weight": 0.25, "duration": (0, 5), "src_bytes": (0, 1000),
+            "dst_bytes": (0, 500), "serror_rate": (0.7, 1.0),
+            "rerror_rate": (0.0, 0.3), "same_srv_rate": (0.9, 1.0),
             "dst_host_serror_rate": (0.7, 1.0),
         },
         "Probe": {
-            "weight": 0.1,
-            "duration": (0, 10),
-            "src_bytes": (0, 500),
-            "dst_bytes": (0, 1000),
-            "serror_rate": (0.0, 0.5),
-            "rerror_rate": (0.3, 0.9),
-            "same_srv_rate": (0.0, 0.3),
+            "weight": 0.1, "duration": (0, 10), "src_bytes": (0, 500),
+            "dst_bytes": (0, 1000), "serror_rate": (0.0, 0.5),
+            "rerror_rate": (0.3, 0.9), "same_srv_rate": (0.0, 0.3),
             "dst_host_serror_rate": (0.0, 0.5),
         },
         "R2L": {
-            "weight": 0.1,
-            "duration": (100, 2000),
-            "src_bytes": (500, 50000),
-            "dst_bytes": (0, 2000),
-            "serror_rate": (0.0, 0.2),
-            "rerror_rate": (0.0, 0.3),
-            "same_srv_rate": (0.5, 1.0),
+            "weight": 0.1, "duration": (100, 2000), "src_bytes": (500, 50000),
+            "dst_bytes": (0, 2000), "serror_rate": (0.0, 0.2),
+            "rerror_rate": (0.0, 0.3), "same_srv_rate": (0.5, 1.0),
             "dst_host_serror_rate": (0.0, 0.2),
         },
         "U2R": {
-            "weight": 0.05,
-            "duration": (10, 500),
-            "src_bytes": (100, 10000),
-            "dst_bytes": (0, 5000),
-            "serror_rate": (0.0, 0.15),
-            "rerror_rate": (0.0, 0.1),
-            "same_srv_rate": (0.6, 1.0),
+            "weight": 0.05, "duration": (10, 500), "src_bytes": (100, 10000),
+            "dst_bytes": (0, 5000), "serror_rate": (0.0, 0.15),
+            "rerror_rate": (0.0, 0.1), "same_srv_rate": (0.6, 1.0),
             "dst_host_serror_rate": (0.0, 0.15),
         },
     }
@@ -140,6 +120,33 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
             row["num_outbound_cmds"] = 0
             row["is_host_login"] = 0
             row["is_guest_login"] = 1 if label == "R2L" and rng.random() < 0.1 else 0
+            row["count"] = (
+                rng.randint(200, 511) if label == "DoS"
+                else rng.randint(1, 50)
+            )
+            row["srv_count"] = (
+                rng.randint(200, 511) if label == "DoS"
+                else rng.randint(1, 50)
+            )
+            row["serror_rate"] = rng.uniform(*profile["serror_rate"])
+            row["srv_serror_rate"] = rng.uniform(*profile["serror_rate"])
+            row["rerror_rate"] = rng.uniform(*profile["rerror_rate"])
+            row["srv_rerror_rate"] = rng.uniform(*profile["rerror_rate"])
+            row["same_srv_rate"] = rng.uniform(*profile["same_srv_rate"])
+            row["diff_srv_rate"] = 1.0 - row["same_srv_rate"]
+            row["srv_diff_host_rate"] = rng.uniform(0, 0.5)
+            row["dst_host_count"] = rng.randint(0, 255)
+            row["dst_host_srv_count"] = rng.randint(0, 255)
+            row["dst_host_same_srv_rate"] = rng.uniform(*profile["same_srv_rate"])
+            row["dst_host_diff_srv_rate"] = rng.uniform(0, 0.3)
+            row["dst_host_same_src_port_rate"] = rng.uniform(0, 1)
+            row["dst_host_srv_diff_host_rate"] = rng.uniform(0, 0.3)
+            row["dst_host_serror_rate"] = rng.uniform(*profile["dst_host_serror_rate"])
+            row["dst_host_srv_serror_rate"] = rng.uniform(
+                *profile["dst_host_serror_rate"]
+            )
+            row["dst_host_rerror_rate"] = rng.uniform(*profile["rerror_rate"])
+            row["dst_host_srv_rerror_rate"] = rng.uniform(*profile["rerror_rate"])
             row["label"] = label
             records.append(row)
 
