@@ -1,7 +1,8 @@
-"""Data preprocessing for network intrusion dataset."""
+"""Data preprocessing for NSL-KDD network intrusion dataset."""
 
 import numpy as np
 import pandas as pd
+from sklearn.preprocessing import LabelEncoder
 
 FEATURE_NAMES = [
     "duration", "protocol_type", "service", "flag", "src_bytes", "dst_bytes",
@@ -152,3 +153,22 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
 
     df = pd.DataFrame(records)
     return df.sample(frac=1, random_state=random_state).reset_index(drop=True)
+
+
+def encode_features(df):
+    """Encode categorical features and return processed arrays."""
+    df = df.copy()
+    label_encoders = {}
+
+    for col in CATEGORICAL_COLS:
+        le = LabelEncoder()
+        df[col] = le.fit_transform(df[col].astype(str))
+        label_encoders[col] = le
+
+    target_le = LabelEncoder()
+    y = target_le.fit_transform(df["label"])
+
+    feature_cols = [c for c in df.columns if c != "label"]
+    X = df[feature_cols].values.astype(np.float32)
+
+    return X, y, target_le, label_encoders, feature_cols
