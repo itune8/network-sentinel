@@ -2,7 +2,7 @@
 
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import LabelEncoder
+from sklearn.preprocessing import LabelEncoder, MinMaxScaler
 
 FEATURE_NAMES = [
     "duration", "protocol_type", "service", "flag", "src_bytes", "dst_bytes",
@@ -50,7 +50,7 @@ KEY_NUMERIC_FEATURES = [
 
 
 def generate_synthetic_dataset(n_samples=10000, random_state=42):
-    """Generate a synthetic network traffic dataset for training."""
+    """Generate a realistic synthetic network traffic dataset for training."""
     rng = np.random.RandomState(random_state)
     records = []
 
@@ -88,7 +88,10 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
     }
 
     protocols = ["tcp", "udp", "icmp"]
-    services = ["http", "smtp", "ftp", "ssh", "dns", "telnet", "other"]
+    services = [
+        "http", "smtp", "ftp", "ssh", "dns", "telnet", "pop3",
+        "https", "ftp_data", "imap4", "other",
+    ]
     flags = ["SF", "S0", "REJ", "RSTR", "RSTO", "SH", "S1", "S2", "S3", "OTH"]
 
     for label, profile in attack_profiles.items():
@@ -156,7 +159,7 @@ def generate_synthetic_dataset(n_samples=10000, random_state=42):
 
 
 def encode_features(df):
-    """Encode categorical features and return processed arrays."""
+    """Encode categorical features and scale numeric ones."""
     df = df.copy()
     label_encoders = {}
 
@@ -171,4 +174,7 @@ def encode_features(df):
     feature_cols = [c for c in df.columns if c != "label"]
     X = df[feature_cols].values.astype(np.float32)
 
-    return X, y, target_le, label_encoders, feature_cols
+    scaler = MinMaxScaler()
+    X = scaler.fit_transform(X)
+
+    return X, y, target_le, label_encoders, scaler, feature_cols
