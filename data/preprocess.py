@@ -49,7 +49,7 @@ KEY_NUMERIC_FEATURES = [
 ]
 
 
-def generate_synthetic_dataset(n_samples=10000, random_state=42):
+def generate_synthetic_dataset(n_samples=20000, random_state=42):
     """Generate a realistic synthetic network traffic dataset for training."""
     rng = np.random.RandomState(random_state)
     records = []
