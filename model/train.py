@@ -15,6 +15,7 @@ def train_model(n_samples=20000):
     print("[*] Generating synthetic network traffic dataset...")
     df = generate_synthetic_dataset(n_samples=n_samples)
     print(f"    Dataset shape: {df.shape}")
+    print(f"    Class distribution:\n{df['label'].value_counts().to_string()}\n")
 
     print("[*] Encoding features...")
     X, y, target_le, label_encoders, scaler, feature_cols = encode_features(df)
