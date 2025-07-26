@@ -5,6 +5,7 @@ import os
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from data.preprocess import generate_synthetic_dataset, encode_features
@@ -26,15 +27,22 @@ def train_model(n_samples=20000):
 
     print("[*] Training Random Forest classifier...")
     rf = RandomForestClassifier(
-        n_estimators=100,
-        max_depth=15,
+        n_estimators=150,
+        max_depth=20,
+        min_samples_split=5,
+        min_samples_leaf=2,
         random_state=42,
         n_jobs=-1,
     )
     rf.fit(X_train, y_train)
 
     score = rf.score(X_test, y_test)
-    print(f"\n[*] Accuracy: {score:.4f}")
+    print(f"\n[*] Random Forest accuracy: {score:.4f}")
+
+    y_pred = rf.predict(X_test)
+    print("\n" + classification_report(
+        y_test, y_pred, target_names=target_le.classes_
+    ))
 
     return rf
 
