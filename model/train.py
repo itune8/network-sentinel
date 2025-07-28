@@ -3,7 +3,7 @@
 import sys
 import os
 import numpy as np
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report
 
@@ -12,7 +12,7 @@ from data.preprocess import generate_synthetic_dataset, encode_features
 
 
 def train_model(n_samples=20000):
-    """Train a Random Forest intrusion detection model."""
+    """Train an ensemble intrusion detection model."""
     print("[*] Generating synthetic network traffic dataset...")
     df = generate_synthetic_dataset(n_samples=n_samples)
     print(f"    Dataset shape: {df.shape}")
@@ -36,15 +36,30 @@ def train_model(n_samples=20000):
     )
     rf.fit(X_train, y_train)
 
-    score = rf.score(X_test, y_test)
-    print(f"\n[*] Random Forest accuracy: {score:.4f}")
+    print("[*] Training Gradient Boosting classifier...")
+    gb = GradientBoostingClassifier(
+        n_estimators=100,
+        max_depth=8,
+        learning_rate=0.1,
+        random_state=42,
+    )
+    gb.fit(X_train, y_train)
 
-    y_pred = rf.predict(X_test)
+    rf_score = rf.score(X_test, y_test)
+    gb_score = gb.score(X_test, y_test)
+    print(f"\n[*] Random Forest accuracy:      {rf_score:.4f}")
+    print(f"[*] Gradient Boosting accuracy:  {gb_score:.4f}")
+
+    best_model = rf if rf_score >= gb_score else gb
+    best_name = "Random Forest" if rf_score >= gb_score else "Gradient Boosting"
+    print(f"\n[*] Selected model: {best_name}")
+
+    y_pred = best_model.predict(X_test)
     print("\n" + classification_report(
         y_test, y_pred, target_names=target_le.classes_
     ))
 
-    return rf
+    return best_model
 
 
 if __name__ == "__main__":
