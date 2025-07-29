@@ -4,7 +4,7 @@ import sys
 import os
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.metrics import classification_report
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -27,21 +27,14 @@ def train_model(n_samples=20000):
 
     print("[*] Training Random Forest classifier...")
     rf = RandomForestClassifier(
-        n_estimators=150,
-        max_depth=20,
-        min_samples_split=5,
-        min_samples_leaf=2,
-        random_state=42,
-        n_jobs=-1,
+        n_estimators=150, max_depth=20, min_samples_split=5,
+        min_samples_leaf=2, random_state=42, n_jobs=-1,
     )
     rf.fit(X_train, y_train)
 
     print("[*] Training Gradient Boosting classifier...")
     gb = GradientBoostingClassifier(
-        n_estimators=100,
-        max_depth=8,
-        learning_rate=0.1,
-        random_state=42,
+        n_estimators=100, max_depth=8, learning_rate=0.1, random_state=42,
     )
     gb.fit(X_train, y_train)
 
@@ -58,6 +51,9 @@ def train_model(n_samples=20000):
     print("\n" + classification_report(
         y_test, y_pred, target_names=target_le.classes_
     ))
+
+    cv_scores = cross_val_score(best_model, X, y, cv=5, scoring="accuracy")
+    print(f"[*] 5-Fold CV accuracy: {cv_scores.mean():.4f} (+/- {cv_scores.std():.4f})")
 
     return best_model
 
