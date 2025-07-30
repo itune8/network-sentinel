@@ -55,7 +55,13 @@ def train_model(n_samples=20000):
     cv_scores = cross_val_score(best_model, X, y, cv=5, scoring="accuracy")
     print(f"[*] 5-Fold CV accuracy: {cv_scores.mean():.4f} (+/- {cv_scores.std():.4f})")
 
-    return best_model
+    feature_importance = None
+    if hasattr(best_model, "feature_importances_"):
+        feature_importance = dict(
+            zip(feature_cols, best_model.feature_importances_)
+        )
+
+    return best_model, feature_importance
 
 
 if __name__ == "__main__":
