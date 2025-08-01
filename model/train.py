@@ -2,6 +2,7 @@
 
 import sys
 import os
+import joblib
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 from sklearn.model_selection import train_test_split, cross_val_score
@@ -61,7 +62,24 @@ def train_model(n_samples=20000):
             zip(feature_cols, best_model.feature_importances_)
         )
 
-    return best_model, feature_importance
+    model_dir = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "model"
+    )
+    artifacts = {
+        "model": best_model,
+        "scaler": scaler,
+        "target_encoder": target_le,
+        "label_encoders": label_encoders,
+        "feature_cols": feature_cols,
+        "feature_importance": feature_importance,
+        "accuracy": max(rf_score, gb_score),
+        "model_name": best_name,
+    }
+    artifact_path = os.path.join(model_dir, "artifacts.pkl")
+    joblib.dump(artifacts, artifact_path)
+    print(f"\n[+] Model artifacts saved to {artifact_path}")
+
+    return artifacts
 
 
 if __name__ == "__main__":
