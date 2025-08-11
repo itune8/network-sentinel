@@ -22,3 +22,6 @@ class IntrusionDetector:
         self.target_encoder = artifacts["target_encoder"]
         self.label_encoders = artifacts["label_encoders"]
         self.feature_cols = artifacts["feature_cols"]
+        self.feature_importance = artifacts["feature_importance"]
+        self.accuracy = artifacts["accuracy"]
+        self.model_name = artifacts["model_name"]
