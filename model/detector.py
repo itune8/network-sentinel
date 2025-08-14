@@ -2,7 +2,8 @@
 
 import os
 import joblib
-
+import numpy as np
+import pandas as pd
 
 ARTIFACTS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "artifacts.pkl")
 
@@ -25,3 +26,28 @@ class IntrusionDetector:
         self.feature_importance = artifacts["feature_importance"]
         self.accuracy = artifacts["accuracy"]
         self.model_name = artifacts["model_name"]
+
+    def predict(self, features_dict):
+        """Predict attack type from a dictionary of features."""
+        df = pd.DataFrame([features_dict])
+
+        for col, le in self.label_encoders.items():
+            if col in df.columns:
+                val = str(df[col].iloc[0])
+                if val in le.classes_:
+                    df[col] = le.transform([val])
+                else:
+                    df[col] = 0
+
+        for col in self.feature_cols:
+            if col not in df.columns:
+                df[col] = 0
+
+        df = df[self.feature_cols]
+        X = df.values.astype(np.float32)
+        X = self.scaler.transform(X)
+
+        prediction = self.model.predict(X)[0]
+        label = self.target_encoder.inverse_transform([prediction])[0]
+
+        return label
