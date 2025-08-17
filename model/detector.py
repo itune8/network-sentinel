@@ -28,7 +28,10 @@ class IntrusionDetector:
         self.model_name = artifacts["model_name"]
 
     def predict(self, features_dict):
-        """Predict attack type from a dictionary of features."""
+        """Predict attack type from a dictionary of features.
+
+        Returns (label, confidence, probabilities_dict).
+        """
         df = pd.DataFrame([features_dict])
 
         for col, le in self.label_encoders.items():
@@ -50,4 +53,11 @@ class IntrusionDetector:
         prediction = self.model.predict(X)[0]
         label = self.target_encoder.inverse_transform([prediction])[0]
 
-        return label
+        probabilities = {}
+        if hasattr(self.model, "predict_proba"):
+            proba = self.model.predict_proba(X)[0]
+            for cls_idx, cls_name in enumerate(self.target_encoder.classes_):
+                probabilities[cls_name] = float(proba[cls_idx])
+
+        confidence = max(probabilities.values()) if probabilities else 1.0
+        return label, confidence, probabilities
