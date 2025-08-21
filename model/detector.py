@@ -61,3 +61,15 @@ class IntrusionDetector:
 
         confidence = max(probabilities.values()) if probabilities else 1.0
         return label, confidence, probabilities
+
+    def predict_batch(self, df):
+        """Predict on a DataFrame of network traffic records."""
+        results = []
+        for _, row in df.iterrows():
+            label, confidence, proba = self.predict(row.to_dict())
+            results.append({
+                "prediction": label,
+                "confidence": confidence,
+                **{f"prob_{k}": v for k, v in proba.items()},
+            })
+        return pd.DataFrame(results)
