@@ -73,3 +73,12 @@ class IntrusionDetector:
                 **{f"prob_{k}": v for k, v in proba.items()},
             })
         return pd.DataFrame(results)
+
+    def get_top_features(self, n=15):
+        """Return top N most important features."""
+        if not self.feature_importance:
+            return []
+        sorted_feats = sorted(
+            self.feature_importance.items(), key=lambda x: x[1], reverse=True
+        )
+        return sorted_feats[:n]
