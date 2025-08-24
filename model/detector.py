@@ -82,3 +82,19 @@ class IntrusionDetector:
             self.feature_importance.items(), key=lambda x: x[1], reverse=True
         )
         return sorted_feats[:n]
+
+    def get_threat_level(self, label, confidence):
+        """Map prediction to a threat severity level."""
+        if label == "Normal":
+            return "Safe", "green"
+        threat_map = {
+            "DoS": ("High", "red"),
+            "Probe": ("Medium", "orange"),
+            "R2L": ("High", "red"),
+            "U2R": ("Critical", "darkred"),
+        }
+        level, color = threat_map.get(label, ("Unknown", "gray"))
+        if confidence < 0.5:
+            level = "Low"
+            color = "yellow"
+        return level, color
