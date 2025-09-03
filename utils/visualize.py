@@ -23,6 +23,11 @@ def plot_threat_distribution(predictions):
         names="Attack Type",
         color="Attack Type",
         color_discrete_map=color_map,
+        hole=0.4,
     )
-    fig.update_layout(margin=dict(t=30, b=30, l=30, r=30), height=350)
+    fig.update_layout(
+        margin=dict(t=30, b=30, l=30, r=30),
+        height=350,
+        font=dict(size=14),
+    )
     return fig
