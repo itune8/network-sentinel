@@ -31,3 +31,29 @@ def plot_threat_distribution(predictions):
         font=dict(size=14),
     )
     return fig
+
+
+def plot_confidence_histogram(predictions):
+    """Histogram of prediction confidence scores."""
+    fig = px.histogram(
+        predictions,
+        x="confidence",
+        nbins=30,
+        color="prediction",
+        color_discrete_map={
+            "Normal": "#2ecc71",
+            "DoS": "#e74c3c",
+            "Probe": "#f39c12",
+            "R2L": "#e67e22",
+            "U2R": "#c0392b",
+        },
+        barmode="overlay",
+        opacity=0.7,
+    )
+    fig.update_layout(
+        xaxis_title="Confidence Score",
+        yaxis_title="Count",
+        margin=dict(t=30, b=30),
+        height=300,
+    )
+    return fig
