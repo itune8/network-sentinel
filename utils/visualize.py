@@ -1,6 +1,7 @@
 """Visualization utilities for the dashboard."""
 
 import plotly.express as px
+import plotly.graph_objects as go
 import pandas as pd
 
 
@@ -55,5 +56,22 @@ def plot_confidence_histogram(predictions):
         yaxis_title="Count",
         margin=dict(t=30, b=30),
         height=300,
+    )
+    return fig
+
+
+def plot_feature_importance(top_features):
+    """Horizontal bar chart of feature importances."""
+    names, scores = zip(*reversed(top_features))
+    fig = go.Figure(go.Bar(
+        x=list(scores),
+        y=list(names),
+        orientation="h",
+        marker_color="#3498db",
+    ))
+    fig.update_layout(
+        xaxis_title="Importance Score",
+        margin=dict(t=20, b=30, l=150, r=30),
+        height=400,
     )
     return fig
