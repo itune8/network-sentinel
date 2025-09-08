@@ -3,6 +3,7 @@
 import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
+import numpy as np
 
 
 def plot_threat_distribution(predictions):
@@ -73,5 +74,30 @@ def plot_feature_importance(top_features):
         xaxis_title="Importance Score",
         margin=dict(t=20, b=30, l=150, r=30),
         height=400,
+    )
+    return fig
+
+
+def plot_traffic_timeline(n_points=100):
+    """Simulated real-time traffic timeline."""
+    rng = np.random.RandomState(42)
+    timestamps = pd.date_range(end=pd.Timestamp.now(), periods=n_points, freq="1min")
+    normal = rng.poisson(50, n_points)
+    attacks = rng.poisson(5, n_points)
+
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(
+        x=timestamps, y=normal, mode="lines",
+        name="Normal", line=dict(color="#2ecc71", width=2),
+    ))
+    fig.add_trace(go.Scatter(
+        x=timestamps, y=attacks, mode="lines",
+        name="Attacks", line=dict(color="#e74c3c", width=2),
+    ))
+    fig.update_layout(
+        xaxis_title="Time",
+        yaxis_title="Packets / min",
+        margin=dict(t=30, b=30),
+        height=300,
     )
     return fig
