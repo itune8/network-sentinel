@@ -84,6 +84,7 @@ def plot_traffic_timeline(n_points=100):
     timestamps = pd.date_range(end=pd.Timestamp.now(), periods=n_points, freq="1min")
     normal = rng.poisson(50, n_points)
     attacks = rng.poisson(5, n_points)
+    attacks[rng.choice(n_points, 5, replace=False)] = rng.randint(20, 60, 5)
 
     fig = go.Figure()
     fig.add_trace(go.Scatter(
