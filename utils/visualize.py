@@ -57,6 +57,7 @@ def plot_confidence_histogram(predictions):
         yaxis_title="Count",
         margin=dict(t=30, b=30),
         height=300,
+        legend=dict(orientation="h", yanchor="bottom", y=1.02),
     )
     return fig
 
@@ -100,5 +101,6 @@ def plot_traffic_timeline(n_points=100):
         yaxis_title="Packets / min",
         margin=dict(t=30, b=30),
         height=300,
+        legend=dict(orientation="h", yanchor="bottom", y=1.02),
     )
     return fig
