@@ -104,3 +104,25 @@ def plot_traffic_timeline(n_points=100):
         legend=dict(orientation="h", yanchor="bottom", y=1.02),
     )
     return fig
+
+
+def plot_attack_radar(probabilities):
+    """Radar chart of attack probabilities for a single prediction."""
+    categories = list(probabilities.keys())
+    values = list(probabilities.values())
+    values.append(values[0])
+    categories.append(categories[0])
+
+    fig = go.Figure(go.Scatterpolar(
+        r=values,
+        theta=categories,
+        fill="toself",
+        fillcolor="rgba(52, 152, 219, 0.3)",
+        line=dict(color="#3498db", width=2),
+    ))
+    fig.update_layout(
+        polar=dict(radialaxis=dict(visible=True, range=[0, 1])),
+        margin=dict(t=40, b=40),
+        height=350,
+    )
+    return fig
