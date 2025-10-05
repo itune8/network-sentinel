@@ -1,6 +1,12 @@
 """Network Sentinel — AI-Powered Intrusion Detection System."""
 
 import streamlit as st
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from model.detector import IntrusionDetector
 
 st.set_page_config(
     page_title="Network Sentinel",
@@ -33,9 +39,24 @@ ATTACK_INFO = {
 }
 
 
+@st.cache_resource
+def load_detector():
+    """Load or train the intrusion detection model."""
+    from model.train import train_model
+    artifacts_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "model", "artifacts.pkl"
+    )
+    if not os.path.exists(artifacts_path):
+        with st.spinner("Training model on first launch (one-time)..."):
+            train_model()
+    return IntrusionDetector(artifacts_path)
+
+
 def main():
     st.title("Network Sentinel")
     st.write("AI-Powered Network Intrusion Detection System")
+    detector = load_detector()
+    st.success(f"Model loaded: {detector.model_name} ({detector.accuracy:.1%} accuracy)")
 
 
 if __name__ == "__main__":
