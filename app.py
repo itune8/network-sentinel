@@ -52,11 +52,20 @@ def load_detector():
     return IntrusionDetector(artifacts_path)
 
 
+def render_header():
+    st.markdown("""
+    <div style='text-align: center; padding: 1rem 0;'>
+        <h1 style='color: #2c3e50; margin-bottom: 0;'>Network Sentinel</h1>
+        <p style='color: #7f8c8d; font-size: 1.2rem;'>
+            AI-Powered Network Intrusion Detection System
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+
 def main():
-    st.title("Network Sentinel")
-    st.write("AI-Powered Network Intrusion Detection System")
+    render_header()
     detector = load_detector()
-    st.success(f"Model loaded: {detector.model_name} ({detector.accuracy:.1%} accuracy)")
 
 
 if __name__ == "__main__":
