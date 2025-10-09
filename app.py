@@ -63,9 +63,18 @@ def render_header():
     """, unsafe_allow_html=True)
 
 
+def render_metrics(detector):
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric("Model", detector.model_name)
+    col2.metric("Accuracy", f"{detector.accuracy:.1%}")
+    col3.metric("Attack Types", "4 Categories")
+    col4.metric("Features", f"{len(detector.feature_cols)}")
+
+
 def main():
     render_header()
     detector = load_detector()
+    render_metrics(detector)
 
 
 if __name__ == "__main__":
