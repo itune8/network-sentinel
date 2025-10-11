@@ -76,6 +76,26 @@ def main():
     detector = load_detector()
     render_metrics(detector)
 
+    st.divider()
+
+    tab1, tab2, tab3 = st.tabs([
+        "🔍 Single Analysis",
+        "📊 Batch Analysis",
+        "📡 Dashboard",
+    ])
+
+    with tab1:
+        st.subheader("Single Connection Analysis")
+        st.info("Coming soon...")
+
+    with tab2:
+        st.subheader("Batch Traffic Analysis")
+        st.info("Coming soon...")
+
+    with tab3:
+        st.subheader("Live Monitoring Dashboard")
+        st.info("Coming soon...")
+
 
 if __name__ == "__main__":
     main()
