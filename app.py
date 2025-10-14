@@ -88,18 +88,29 @@ def main():
         st.subheader("Single Connection Analysis")
         st.markdown("Configure network connection parameters to analyze for threats.")
 
-        col1, col2 = st.columns(2)
+        col1, col2, col3 = st.columns(3)
+
         with col1:
             protocol = st.selectbox("Protocol", ["tcp", "udp", "icmp"])
             service = st.selectbox(
                 "Service",
-                ["http", "smtp", "ftp", "ssh", "dns", "telnet", "other"],
+                ["http", "smtp", "ftp", "ssh", "dns", "telnet",
+                 "pop3", "https", "ftp_data", "imap4", "other"],
             )
-        with col2:
             flag = st.selectbox(
                 "Connection Flag",
                 ["SF", "S0", "REJ", "RSTR", "RSTO", "SH", "S1", "S2", "S3", "OTH"],
             )
+
+        with col2:
+            duration = st.number_input("Duration (seconds)", 0, 60000, 0)
+            src_bytes = st.number_input("Source Bytes", 0, 1000000, 200)
+            dst_bytes = st.number_input("Destination Bytes", 0, 1000000, 500)
+
+        with col3:
+            count = st.slider("Connection Count", 0, 511, 10)
+            srv_count = st.slider("Service Count", 0, 511, 10)
+            serror_rate = st.slider("SYN Error Rate", 0.0, 1.0, 0.0)
 
     with tab2:
         st.subheader("Batch Traffic Analysis")
