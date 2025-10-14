@@ -86,7 +86,20 @@ def main():
 
     with tab1:
         st.subheader("Single Connection Analysis")
-        st.info("Coming soon...")
+        st.markdown("Configure network connection parameters to analyze for threats.")
+
+        col1, col2 = st.columns(2)
+        with col1:
+            protocol = st.selectbox("Protocol", ["tcp", "udp", "icmp"])
+            service = st.selectbox(
+                "Service",
+                ["http", "smtp", "ftp", "ssh", "dns", "telnet", "other"],
+            )
+        with col2:
+            flag = st.selectbox(
+                "Connection Flag",
+                ["SF", "S0", "REJ", "RSTR", "RSTO", "SH", "S1", "S2", "S3", "OTH"],
+            )
 
     with tab2:
         st.subheader("Batch Traffic Analysis")
