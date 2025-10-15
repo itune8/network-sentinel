@@ -112,6 +112,21 @@ def main():
             srv_count = st.slider("Service Count", 0, 511, 10)
             serror_rate = st.slider("SYN Error Rate", 0.0, 1.0, 0.0)
 
+        with st.expander("Advanced Features"):
+            adv1, adv2, adv3 = st.columns(3)
+            with adv1:
+                num_failed_logins = st.number_input("Failed Logins", 0, 10, 0)
+                hot = st.number_input("Hot Indicators", 0, 30, 0)
+                logged_in = st.selectbox("Logged In", [0, 1])
+            with adv2:
+                rerror_rate = st.slider("REJ Error Rate", 0.0, 1.0, 0.0)
+                same_srv_rate = st.slider("Same Service Rate", 0.0, 1.0, 1.0)
+                diff_srv_rate = st.slider("Different Service Rate", 0.0, 1.0, 0.0)
+            with adv3:
+                dst_host_count = st.slider("Dest Host Count", 0, 255, 100)
+                dst_host_srv_count = st.slider("Dest Host Srv Count", 0, 255, 100)
+                dst_host_serror_rate = st.slider("Dest Host SYN Error Rate", 0.0, 1.0, 0.0)
+
     with tab2:
         st.subheader("Batch Traffic Analysis")
         st.info("Coming soon...")
