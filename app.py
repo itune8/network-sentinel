@@ -127,6 +127,54 @@ def main():
                 dst_host_srv_count = st.slider("Dest Host Srv Count", 0, 255, 100)
                 dst_host_serror_rate = st.slider("Dest Host SYN Error Rate", 0.0, 1.0, 0.0)
 
+        if st.button("Analyze Connection", type="primary", use_container_width=True):
+            features = {
+                "duration": duration,
+                "protocol_type": protocol,
+                "service": service,
+                "flag": flag,
+                "src_bytes": src_bytes,
+                "dst_bytes": dst_bytes,
+                "land": 0,
+                "wrong_fragment": 0,
+                "urgent": 0,
+                "hot": hot,
+                "num_failed_logins": num_failed_logins,
+                "logged_in": logged_in,
+                "num_compromised": 0,
+                "root_shell": 0,
+                "su_attempted": 0,
+                "num_root": 0,
+                "num_file_creations": 0,
+                "num_shells": 0,
+                "num_access_files": 0,
+                "num_outbound_cmds": 0,
+                "is_host_login": 0,
+                "is_guest_login": 0,
+                "count": count,
+                "srv_count": srv_count,
+                "serror_rate": serror_rate,
+                "srv_serror_rate": serror_rate,
+                "rerror_rate": rerror_rate,
+                "srv_rerror_rate": rerror_rate,
+                "same_srv_rate": same_srv_rate,
+                "diff_srv_rate": diff_srv_rate,
+                "srv_diff_host_rate": 0.0,
+                "dst_host_count": dst_host_count,
+                "dst_host_srv_count": dst_host_srv_count,
+                "dst_host_same_srv_rate": same_srv_rate,
+                "dst_host_diff_srv_rate": diff_srv_rate,
+                "dst_host_same_src_port_rate": 0.5,
+                "dst_host_srv_diff_host_rate": 0.0,
+                "dst_host_serror_rate": dst_host_serror_rate,
+                "dst_host_srv_serror_rate": dst_host_serror_rate,
+                "dst_host_rerror_rate": rerror_rate,
+                "dst_host_srv_rerror_rate": rerror_rate,
+            }
+
+            label, confidence, proba = detector.predict(features)
+            st.success(f"Classification: {label} (confidence: {confidence:.1%})")
+
     with tab2:
         st.subheader("Batch Traffic Analysis")
         st.info("Coming soon...")
