@@ -173,7 +173,24 @@ def main():
             }
 
             label, confidence, proba = detector.predict(features)
-            st.success(f"Classification: {label} (confidence: {confidence:.1%})")
+            threat_level, threat_color = detector.get_threat_level(label, confidence)
+            info = ATTACK_INFO.get(label, {})
+
+            st.divider()
+            r1, r2 = st.columns([1, 1])
+
+            with r1:
+                st.markdown(f"""
+                ### {info.get('icon', '❓')} Detection Result
+
+                | Field | Value |
+                |-------|-------|
+                | **Classification** | {label} |
+                | **Confidence** | {confidence:.1%} |
+                | **Threat Level** | :{threat_color}[{threat_level}] |
+
+                > {info.get('description', 'Unknown attack type.')}
+                """)
 
     with tab2:
         st.subheader("Batch Traffic Analysis")
