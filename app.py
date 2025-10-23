@@ -7,6 +7,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from model.detector import IntrusionDetector
+from utils.visualize import (
+    plot_attack_radar,
+)
 
 st.set_page_config(
     page_title="Network Sentinel",
@@ -191,6 +194,10 @@ def main():
 
                 > {info.get('description', 'Unknown attack type.')}
                 """)
+
+            with r2:
+                if proba:
+                    st.plotly_chart(plot_attack_radar(proba), use_container_width=True)
 
     with tab2:
         st.subheader("Batch Traffic Analysis")
