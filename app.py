@@ -1,6 +1,8 @@
 """Network Sentinel — AI-Powered Intrusion Detection System."""
 
 import streamlit as st
+import pandas as pd
+import numpy as np
 import os
 import sys
 
@@ -201,7 +203,15 @@ def main():
 
     with tab2:
         st.subheader("Batch Traffic Analysis")
-        st.info("Coming soon...")
+        st.markdown("Upload a CSV file with network traffic records for bulk analysis.")
+
+        uploaded = st.file_uploader("Upload CSV", type=["csv"])
+
+        if uploaded is not None:
+            df = pd.read_csv(uploaded)
+            st.write(f"Loaded **{len(df)}** records with **{len(df.columns)}** features.")
+        else:
+            st.info("Upload a CSV file to begin batch analysis.")
 
     with tab3:
         st.subheader("Live Monitoring Dashboard")
