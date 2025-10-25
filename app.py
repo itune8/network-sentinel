@@ -210,6 +210,12 @@ def main():
         if uploaded is not None:
             df = pd.read_csv(uploaded)
             st.write(f"Loaded **{len(df)}** records with **{len(df.columns)}** features.")
+
+            with st.spinner("Analyzing traffic..."):
+                results = detector.predict_batch(df)
+                combined = pd.concat([df, results], axis=1)
+
+            st.dataframe(combined, use_container_width=True, height=400)
         else:
             st.info("Upload a CSV file to begin batch analysis.")
 
