@@ -10,6 +10,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from model.detector import IntrusionDetector
 from utils.visualize import (
+    plot_threat_distribution,
+    plot_confidence_histogram,
+    plot_feature_importance,
+    plot_traffic_timeline,
     plot_attack_radar,
 )
 
@@ -215,7 +219,28 @@ def main():
                 results = detector.predict_batch(df)
                 combined = pd.concat([df, results], axis=1)
 
-            st.dataframe(combined, use_container_width=True, height=400)
+            tab_r1, tab_r2, tab_r3 = st.tabs([
+                "Results Table", "Threat Distribution", "Confidence Analysis",
+            ])
+
+            with tab_r1:
+                threat_filter = st.multiselect(
+                    "Filter by attack type",
+                    options=results["prediction"].unique(),
+                    default=results["prediction"].unique(),
+                )
+                filtered = combined[combined["prediction"].isin(threat_filter)]
+                st.dataframe(filtered, use_container_width=True, height=400)
+
+            with tab_r2:
+                st.plotly_chart(
+                    plot_threat_distribution(results), use_container_width=True,
+                )
+
+            with tab_r3:
+                st.plotly_chart(
+                    plot_confidence_histogram(results), use_container_width=True,
+                )
         else:
             st.info("Upload a CSV file to begin batch analysis.")
 
