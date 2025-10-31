@@ -232,6 +232,14 @@ def main():
                 filtered = combined[combined["prediction"].isin(threat_filter)]
                 st.dataframe(filtered, use_container_width=True, height=400)
 
+                csv = filtered.to_csv(index=False)
+                st.download_button(
+                    "Download Results CSV",
+                    csv,
+                    "sentinel_results.csv",
+                    "text/csv",
+                )
+
             with tab_r2:
                 st.plotly_chart(
                     plot_threat_distribution(results), use_container_width=True,
