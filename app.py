@@ -251,6 +251,18 @@ def main():
                 )
         else:
             st.info("Upload a CSV file to begin batch analysis.")
+            with st.expander("Generate sample CSV for testing"):
+                if st.button("Generate Sample Data"):
+                    from data.preprocess import generate_synthetic_dataset
+                    sample = generate_synthetic_dataset(n_samples=200)
+                    sample = sample.drop(columns=["label"])
+                    csv = sample.to_csv(index=False)
+                    st.download_button(
+                        "Download Sample CSV",
+                        csv,
+                        "sample_traffic.csv",
+                        "text/csv",
+                    )
 
     with tab3:
         st.subheader("Live Monitoring Dashboard")
