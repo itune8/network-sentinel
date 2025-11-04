@@ -266,7 +266,8 @@ def main():
 
     with tab3:
         st.subheader("Live Monitoring Dashboard")
-        st.info("Coming soon...")
+
+        st.plotly_chart(plot_traffic_timeline(), use_container_width=True)
 
 
 if __name__ == "__main__":
