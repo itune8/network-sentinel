@@ -269,6 +269,13 @@ def main():
 
         st.plotly_chart(plot_traffic_timeline(), use_container_width=True)
 
+        st.markdown("### Feature Importance")
+        top_feats = detector.get_top_features(15)
+        if top_feats:
+            st.plotly_chart(
+                plot_feature_importance(top_feats), use_container_width=True,
+            )
+
 
 if __name__ == "__main__":
     main()
