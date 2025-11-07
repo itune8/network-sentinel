@@ -276,6 +276,13 @@ def main():
                 plot_feature_importance(top_feats), use_container_width=True,
             )
 
+        st.markdown("### Attack Type Reference")
+        cols = st.columns(len(ATTACK_INFO))
+        for col, (atype, info) in zip(cols, ATTACK_INFO.items()):
+            with col:
+                st.markdown(f"**{info['icon']} {atype}**")
+                st.caption(info["description"])
+
 
 if __name__ == "__main__":
     main()
