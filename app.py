@@ -284,5 +284,9 @@ def main():
                 st.caption(info["description"])
 
 
+    st.divider()
+    st.caption("Network Sentinel v1.0 | Built with Streamlit & scikit-learn")
+
+
 if __name__ == "__main__":
     main()
