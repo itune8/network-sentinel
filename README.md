@@ -28,3 +28,18 @@ AI-powered Network Intrusion Detection System that uses machine learning to clas
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+## Project Structure
+
+```
+network-sentinel/
+├── app.py                 # Streamlit web application
+├── model/
+│   ├── train.py           # Model training pipeline
+│   └── detector.py        # Inference engine
+├── data/
+│   └── preprocess.py      # Data generation & preprocessing
+├── utils/
+│   └── visualize.py       # Plotly visualization helpers
+└── requirements.txt
+```
