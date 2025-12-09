@@ -8,6 +8,7 @@ AI-powered Network Intrusion Detection System that uses machine learning to clas
 - **Ensemble ML Model** — Random Forest + Gradient Boosting with automatic model selection
 - **Interactive Dashboard** — Streamlit-based UI with live traffic visualization
 - **Batch Analysis** — Upload CSV files for bulk traffic analysis
+- **Threat Visualization** — Radar charts, confidence histograms, and feature importance plots
 
 ## Attack Categories
 
@@ -43,3 +44,10 @@ network-sentinel/
 │   └── visualize.py       # Plotly visualization helpers
 └── requirements.txt
 ```
+
+## How It Works
+
+1. **Data Generation** — Generates synthetic network traffic based on NSL-KDD feature distributions across 5 attack categories
+2. **Feature Engineering** — Encodes categorical features (protocol, service, flag) and scales numeric features
+3. **Model Training** — Trains both Random Forest and Gradient Boosting classifiers, selects the best performer
+4. **Detection** — Classifies new connections with confidence scores and threat level assessment
