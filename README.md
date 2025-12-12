@@ -26,7 +26,10 @@ AI-powered Network Intrusion Detection System that uses machine learning to clas
 ## Quick Start
 
 ```bash
+# Install dependencies
 pip install -r requirements.txt
+
+# Run the app (model trains automatically on first launch)
 streamlit run app.py
 ```
 
@@ -51,3 +54,16 @@ network-sentinel/
 2. **Feature Engineering** — Encodes categorical features (protocol, service, flag) and scales numeric features
 3. **Model Training** — Trains both Random Forest and Gradient Boosting classifiers, selects the best performer
 4. **Detection** — Classifies new connections with confidence scores and threat level assessment
+
+## Deployment
+
+Deploy instantly on [Streamlit Cloud](https://streamlit.io/cloud):
+
+1. Push to GitHub
+2. Connect your repo on Streamlit Cloud
+3. Set `app.py` as the main file
+4. Deploy
+
+## License
+
+MIT
