@@ -178,3 +178,4 @@ def encode_features(df):
     X = scaler.fit_transform(X)
 
     return X, y, target_le, label_encoders, scaler, feature_cols
+
