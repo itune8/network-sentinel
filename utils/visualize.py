@@ -126,3 +126,4 @@ def plot_attack_radar(probabilities):
         height=350,
     )
     return fig
+
