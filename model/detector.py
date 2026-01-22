@@ -98,4 +98,3 @@ class IntrusionDetector:
             level = "Low"
             color = "yellow"
         return level, color
-
