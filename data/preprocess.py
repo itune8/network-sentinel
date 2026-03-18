@@ -56,33 +56,53 @@ def generate_synthetic_dataset(n_samples=20000, random_state=42):
 
     attack_profiles = {
         "Normal": {
-            "weight": 0.5, "duration": (0, 300), "src_bytes": (0, 5000),
-            "dst_bytes": (0, 10000), "serror_rate": (0.0, 0.1),
-            "rerror_rate": (0.0, 0.1), "same_srv_rate": (0.8, 1.0),
+            "weight": 0.5,
+            "duration": (0, 300),
+            "src_bytes": (0, 5000),
+            "dst_bytes": (0, 10000),
+            "serror_rate": (0.0, 0.1),
+            "rerror_rate": (0.0, 0.1),
+            "same_srv_rate": (0.8, 1.0),
             "dst_host_serror_rate": (0.0, 0.1),
         },
         "DoS": {
-            "weight": 0.25, "duration": (0, 5), "src_bytes": (0, 1000),
-            "dst_bytes": (0, 500), "serror_rate": (0.7, 1.0),
-            "rerror_rate": (0.0, 0.3), "same_srv_rate": (0.9, 1.0),
+            "weight": 0.25,
+            "duration": (0, 5),
+            "src_bytes": (0, 1000),
+            "dst_bytes": (0, 500),
+            "serror_rate": (0.7, 1.0),
+            "rerror_rate": (0.0, 0.3),
+            "same_srv_rate": (0.9, 1.0),
             "dst_host_serror_rate": (0.7, 1.0),
         },
         "Probe": {
-            "weight": 0.1, "duration": (0, 10), "src_bytes": (0, 500),
-            "dst_bytes": (0, 1000), "serror_rate": (0.0, 0.5),
-            "rerror_rate": (0.3, 0.9), "same_srv_rate": (0.0, 0.3),
+            "weight": 0.1,
+            "duration": (0, 10),
+            "src_bytes": (0, 500),
+            "dst_bytes": (0, 1000),
+            "serror_rate": (0.0, 0.5),
+            "rerror_rate": (0.3, 0.9),
+            "same_srv_rate": (0.0, 0.3),
             "dst_host_serror_rate": (0.0, 0.5),
         },
         "R2L": {
-            "weight": 0.1, "duration": (100, 2000), "src_bytes": (500, 50000),
-            "dst_bytes": (0, 2000), "serror_rate": (0.0, 0.2),
-            "rerror_rate": (0.0, 0.3), "same_srv_rate": (0.5, 1.0),
+            "weight": 0.1,
+            "duration": (100, 2000),
+            "src_bytes": (500, 50000),
+            "dst_bytes": (0, 2000),
+            "serror_rate": (0.0, 0.2),
+            "rerror_rate": (0.0, 0.3),
+            "same_srv_rate": (0.5, 1.0),
             "dst_host_serror_rate": (0.0, 0.2),
         },
         "U2R": {
-            "weight": 0.05, "duration": (10, 500), "src_bytes": (100, 10000),
-            "dst_bytes": (0, 5000), "serror_rate": (0.0, 0.15),
-            "rerror_rate": (0.0, 0.1), "same_srv_rate": (0.6, 1.0),
+            "weight": 0.05,
+            "duration": (10, 500),
+            "src_bytes": (100, 10000),
+            "dst_bytes": (0, 5000),
+            "serror_rate": (0.0, 0.15),
+            "rerror_rate": (0.0, 0.1),
+            "same_srv_rate": (0.6, 1.0),
             "dst_host_serror_rate": (0.0, 0.15),
         },
     }
@@ -178,4 +198,3 @@ def encode_features(df):
     X = scaler.fit_transform(X)
 
     return X, y, target_le, label_encoders, scaler, feature_cols
-
