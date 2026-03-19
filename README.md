@@ -67,3 +67,4 @@ Deploy instantly on [Streamlit Cloud](https://streamlit.io/cloud):
 ## License
 
 MIT
+
