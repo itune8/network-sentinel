@@ -63,8 +63,3 @@ Deploy instantly on [Streamlit Cloud](https://streamlit.io/cloud):
 2. Connect your repo on Streamlit Cloud
 3. Set `app.py` as the main file
 4. Deploy
-
-## License
-
-MIT
-
