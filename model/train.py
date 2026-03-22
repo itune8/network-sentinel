@@ -28,14 +28,21 @@ def train_model(n_samples=20000):
 
     print("[*] Training Random Forest classifier...")
     rf = RandomForestClassifier(
-        n_estimators=150, max_depth=20, min_samples_split=5,
-        min_samples_leaf=2, random_state=42, n_jobs=-1,
+        n_estimators=150,
+        max_depth=20,
+        min_samples_split=5,
+        min_samples_leaf=2,
+        random_state=42,
+        n_jobs=-1,
     )
     rf.fit(X_train, y_train)
 
     print("[*] Training Gradient Boosting classifier...")
     gb = GradientBoostingClassifier(
-        n_estimators=100, max_depth=8, learning_rate=0.1, random_state=42,
+        n_estimators=100,
+        max_depth=8,
+        learning_rate=0.1,
+        random_state=42,
     )
     gb.fit(X_train, y_train)
 
