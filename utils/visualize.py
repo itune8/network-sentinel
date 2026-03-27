@@ -57,7 +57,6 @@ def plot_confidence_histogram(predictions):
         yaxis_title="Count",
         margin=dict(t=30, b=30),
         height=300,
-        legend=dict(orientation="h", yanchor="bottom", y=1.02),
     )
     return fig
 
